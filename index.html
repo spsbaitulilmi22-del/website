@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPS Baitul Ilmi Jombang - PAUD Inklusif, Religius & Berbasis Alam</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.3/index.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/amiri@5.0.3/index.min.css">
+<style>
+  * { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .font-arabic { font-family: 'Amiri', serif; }
+  html { scroll-behavior: smooth; }
+  .gradient-bg {
+    background: linear-gradient(135deg, #0f766e 0%, #0891b2 50%, #0369a1 100%);
+  }
+  .gradient-soft {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+  }
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(15, 118, 110, 0.25);
+  }
+  .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .pattern-bg {
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.08) 0%, transparent 50%);
+  }
+  .hero-pattern {
+    background-image: 
+      linear-gradient(135deg, rgba(15, 118, 110, 0.92) 0%, rgba(3, 105, 161, 0.88) 100%),
+      url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600');
+    background-size: cover;
+    background-position: center;
+  }
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #14b8a6;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -20px) scale(1.1); }
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 1.5rem;
+    bottom: -0.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #14b8a6, #06b6d4);
+  }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #14b8a6;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0f766e, #0891b2);
+    color: white;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.5s ease-out; }
+</style>
+</head>
+<body class="bg-white text-slate-800">
+
+<!-- Navigation -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl gradient-bg flex items-center justify-center text-white font-bold text-lg shadow-lg">
+        بي
+      </div>
+      <div>
+        <div class="font-bold text-slate-800 text-sm md:text-base leading-tight">SPS Baitul Ilmi</div>
+        <div class="text-xs text-slate-500">Jombang • NPSN 70053669</div>
+      </div>
+    </div>
+    <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+      <a href="#beranda" class="nav-link hover:text-teal-600">Beranda</a>
+      <a href="#tentang" class="nav-link hover:text-teal-600">Tentang</a>
+      <a href="#layanan" class="nav-link hover:text-teal-600">Layanan</a>
+      <a href="#kurikulum" class="nav-link hover:text-teal-600">Kurikulum</a>
+      <a href="#jadwal" class="nav-link hover:text-teal-600">Jadwal</a>
+      <a href="#inklusif" class="nav-link hover:text-teal-600">Inklusif</a>
+      <a href="#kontak" class="nav-link hover:text-teal-600">Kontak</a>
+    </div>
+    <button id="menuBtn" class="lg:hidden text-slate-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3">
+    <a href="#beranda" class="block text-slate-700 hover:text-teal-600">Beranda</a>
+    <a href="#tentang" class="block text-slate-700 hover:text-teal-600">Tentang</a>
+    <a href="#layanan" class="block text-slate-700 hover:text-teal-600">Layanan</a>
+    <a href="#kurikulum" class="block text-slate-700 hover:text-teal-600">Kurikulum</a>
+    <a href="#jadwal" class="block text-slate-700 hover:text-teal-600">Jadwal</a>
+    <a href="#inklusif" class="block text-slate-700 hover:text-teal-600">Inklusif</a>
+    <a href="#kontak" class="block text-slate-700 hover:text-teal-600">Kontak</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="beranda" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+  <div class="absolute inset-0 hero-pattern"></div>
+  <div class="blob bg-teal-400 w-96 h-96 top-20 -left-20"></div>
+  <div class="blob bg-cyan-400 w-96 h-96 bottom-10 -right-20" style="animation-delay: 2s;"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center w-full">
+    <div class="text-white fade-in">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-full text-sm mb-6 border border-white/20">
+        <span class="w-2 h-2 bg-emerald-300 rounded-full animate-pulse"></span>
+        Satuan PAUD Sejenis • Inklusif • Religius • Berbasis Alam
+      </div>
+      <h1 class="font-arabic text-5xl md:text-6xl mb-4 leading-tight">بَيْتُ الْعِلْمِ</h1>
+      <h2 class="text-3xl md:text-5xl font-bold mb-3 leading-tight">SPS Baitul Ilmi</h2>
+      <p class="text-lg md:text-xl text-teal-100 mb-6 font-light">Dusun Caruk • Desa Jabon • Jombang</p>
+      <p class="text-base md:text-lg text-white/90 mb-8 leading-relaxed max-w-xl">
+        Mewujudkan generasi anak usia dini yang <strong>beriman</strong>, <strong>mandiri</strong>, dan <strong>berakhlak mulia</strong> melalui pendidikan yang inklusif, religius, dan berbasis alam.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-8">
+        <a href="#layanan" class="bg-white text-teal-700 px-7 py-3 rounded-full font-semibold hover:bg-teal-50 transition-all shadow-xl hover:shadow-2xl">
+          Lihat Layanan Kami
+        </a>
+        <a href="#kontak" class="border-2 border-white/40 text-white px-7 py-3 rounded-full font-semibold hover:bg-white/10 transition-all backdrop-blur-sm">
+          Daftar Sekarang
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm text-white/90">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📞</span>
+          <span>0821-3635-567</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏫</span>
+          <span>NPSN: 70053669</span>
+        </div>
+      </div>
+    </div>
+    <div class="relative fade-in hidden lg:block">
+      <div class="relative">
+        <div class="absolute -inset-4 bg-gradient-to-tr from-teal-400/30 to-cyan-400/30 rounded-3xl blur-2xl"></div>
+        <img id="heroImg" src="" alt="Pendidikan Anak" class="relative rounded-3xl shadow-2xl w-full object-cover aspect-[4/5]">
+      </div>
+      <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl p-4 shadow-xl flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-xl">📚</div>
+        <div>
+          <div class="font-bold text-slate-800 text-sm">2 Layanan</div>
+          <div class="text-xs text-slate-500">KB & TPA</div>
+        </div>
+      </div>
+      <div class="absolute -top-6 -right-6 bg-white rounded-2xl p-4 shadow-xl flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white text-xl">🌿</div>
+        <div>
+          <div class="font-bold text-slate-800 text-sm">Berbasis Alam</div>
+          <div class="text-xs text-slate-500">Kebun & Bambu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="relative -mt-16 z-10 max-w-6xl mx-auto px-6">
+  <div class="bg-white rounded-3xl shadow-2xl p-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center">
+      <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">2026</div>
+      <div class="text-sm text-slate-500 mt-1">Tahun Pelajaran</div>
+    </div>
+    <div class="text-center border-l border-slate-100">
+      <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">2</div>
+      <div class="text-sm text-slate-500 mt-1">Layanan (KB & TPA)</div>
+    </div>
+    <div class="text-center border-l border-slate-100">
+      <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">2-6</div>
+      <div class="text-sm text-slate-500 mt-1">Tahun Usia</div>
+    </div>
+    <div class="text-center border-l border-slate-100">
+      <div class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">∞</div>
+      <div class="text-sm text-slate-500 mt-1">Inklusif untuk Semua</div>
+    </div>
+  </div>
+</section>
+
+<!-- Tentang Section -->
+<section id="tentang" class="py-24 pattern-bg">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="scroll-reveal">
+        <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Tentang Kami</div>
+        <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-6 leading-tight">
+          PAUD Inklusif di <span class="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">Jantung Pedesaan Jombang</span>
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-5">
+          <strong class="text-slate-800">SPS Baitul Ilmi</strong> (NPSN 70053669) adalah Satuan PAUD Sejenis yang berkedudukan di Dusun Caruk, Desa Jabon — wilayah perbatasan Kecamatan Jombang dan Diwek. Kami menjalankan <strong>dua layanan sekaligus</strong>: Kelompok Bermain (KB) di pagi hari dan Taman Penitipan Anak (TPA) hingga sore hari.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-5">
+          Berlokasi di lingkungan pedesaan yang dikelilingi <strong>persawahan, kebun, dan rumpun bambu</strong>, serta berdekatan dengan <strong>TPQ Tahfidzul Qur'an dan Pondok Pesantren</strong>, kami memadukan tiga pendekatan utama: <strong>inklusif</strong>, <strong>religius</strong>, dan <strong>berbasis alam</strong>.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          Lembaga kami terbuka untuk seluruh anak — termasuk anak dengan hambatan <strong>tuna rungu dan tuna wicara</strong> — dengan pendampingan khusus bersama mitra <strong>Alif Centre Jombang</strong>.
+        </p>
+        
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-2">🤲</div>
+            <div class="font-semibold text-slate-800 text-sm">Inklusif</div>
+            <div class="text-xs text-slate-500">Untuk semua anak</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-2">🕌</div>
+            <div class="font-semibold text-slate-800 text-sm">Religius</div>
+            <div class="text-xs text-slate-500">Berbasis Qur'ani</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center">
+            <div class="text-3xl mb-2">🌿</div>
+            <div class="font-semibold text-slate-800 text-sm">Berbasis Alam</div>
+            <div class="text-xs text-slate-500">Eksplorasi langsung</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scroll-reveal relative">
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-br from-teal-200 to-cyan-200 rounded-3xl blur-2xl opacity-50"></div>
+          <img id="tentangImg" src="" alt="Tentang SPS Baitul Ilmi" class="relative rounded-3xl shadow-xl w-full object-cover aspect-square">
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-gradient-to-br from-teal-600 to-cyan-600 text-white rounded-2xl p-6 shadow-xl max-w-xs hidden md:block">
+          <div class="font-arabic text-2xl mb-2">طَلَبُ الْعِلْمِ فَرِيضَةٌ</div>
+          <div class="text-sm text-teal-50 italic">"Menuntut ilmu itu adalah kewajiban"</div>
+          <div class="text-xs text-teal-100 mt-2">— HR. Ibnu Majah</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Visi Misi Section -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+      <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Arah & Tujuan</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Visi, Misi & Tujuan</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">Landasan yang menjadi panduan kami dalam menyelenggarakan pendidikan PAUD berkualitas.</p>
+    </div>
+    
+    <!-- Visi -->
+    <div class="scroll-reveal bg-gradient-to-br from-teal-600 via-cyan-600 to-blue-600 rounded-3xl p-10 md:p-14 text-white mb-10 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 30px 30px;"></div>
+      <div class="relative text-center max-w-4xl mx-auto">
+        <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm mb-6">🎯 Visi</div>
+        <p class="text-2xl md:text-3xl font-semibold leading-relaxed">
+          "Terwujudnya Generasi Anak Usia Dini yang <span class="text-yellow-300">Beriman</span>, <span class="text-yellow-300">Mandiri</span>, dan <span class="text-yellow-300">Berakhlak Mulia</span> melalui Pendidikan yang <span class="text-yellow-300">Inklusif</span>, <span class="text-yellow-300">Religius</span>, dan <span class="text-yellow-300">Berbasis Alam</span>"
+        </p>
+      </div>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- Misi -->
+      <div class="scroll-reveal bg-white rounded-3xl p-8 shadow-lg border border-teal-100">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-lg">🚀</div>
+          <h3 class="text-2xl font-bold text-slate-800">Misi</h3>
+        </div>
+        <ul class="space-y-4 text-slate-600">
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">1</span>
+            <span>Menyelenggarakan layanan PAUD yang <strong>inklusif</strong>, terbuka bagi seluruh anak termasuk anak dengan hambatan tuna rungu dan tuna wicara.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">2</span>
+            <span>Menanamkan <strong>nilai keimanan dan akhlak mulia</strong> melalui pembiasaan ibadah sederhana dan keselarasan dengan lingkungan pesantren.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">3</span>
+            <span>Mengembangkan pembelajaran <strong>berbasis alam</strong> dengan memanfaatkan kebun dan rumpun bambu sebagai sumber belajar.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">4</span>
+            <span>Memberikan layanan <strong>pengasuhan penuh hari (TPA)</strong> bagi keluarga yang membutuhkan.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">5</span>
+            <span>Membangun <strong>kemitraan strategis</strong> dengan Alif Centre Jombang serta TPQ/Ponpes sekitar.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">6</span>
+            <span>Mengembangkan kompetensi pendidik melalui kolaborasi <strong>guru lokal dan guru expert</strong>.</span>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Tujuan -->
+      <div class="scroll-reveal bg-white rounded-3xl p-8 shadow-lg border border-cyan-100">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white text-2xl shadow-lg">🎯</div>
+          <h3 class="text-2xl font-bold text-slate-800">Tujuan</h3>
+        </div>
+        <ul class="space-y-4 text-slate-600">
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">1</span>
+            <span>Anak mengenal dan mempraktikkan ajaran agama sesuai usia serta menunjukkan <strong>perilaku berakhlak mulia</strong>.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">2</span>
+            <span>Anak berkebutuhan khusus mendapatkan <strong>stimulasi yang sesuai</strong> melalui pendekatan visual, taktil, dan gerakan inklusif.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">3</span>
+            <span>Anak memiliki <strong>kedekatan dan kepekaan terhadap alam</strong> melalui pengalaman belajar langsung di kebun dan rumpun bambu.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">4</span>
+            <span>Anak TPA memperoleh <strong>pengasuhan dan stimulasi berkesinambungan</strong> dari pagi hingga sore.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">5</span>
+            <span>Orang tua merasa terbantu dan <strong>percaya</strong> terhadap layanan PAUD yang diselenggarakan.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Layanan KB & TPA Section -->
+<section id="layanan" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+      <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Dua Layanan Unggulan</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Kelompok Bermain & Taman Penitipan Anak</h2>
+      <p class="text-slate-600 max-w-3xl mx-auto">Satu ekosistem belajar berkesinambungan dari pagi hingga sore, dengan pendekatan yang fleksibel sesuai kebutuhan anak dan keluarga.</p>
+    </div>
+    
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- KB Card -->
+      <div class="scroll-reveal card-hover bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100">
+        <div class="relative h-72 overflow-hidden">
+          <img id="kbImg" src="" alt="Kelompok Bermain" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-teal-900/90 via-teal-900/30 to-transparent"></div>
+          <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-semibold text-teal-700 flex items-center gap-2">
+            <span class="w-2 h-2 bg-teal-500 rounded-full animate-pulse"></span>
+            Layanan Pagi • 08.00 - 10.30
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="text-xs uppercase tracking-wider text-teal-200 mb-1">Kelompok Bermain</div>
+            <h3 class="text-3xl font-bold mb-1">KB Baitul Ilmi</h3>
+            <div class="text-sm text-teal-100">Usia 2 - 6 tahun • 5 hari/minggu</div>
+          </div>
+        </div>
+        <div class="p-8">
+          <p class="text-slate-600 leading-relaxed mb-6">
+            Layanan pendidikan anak usia dini pada jam pagi dengan fokus pada <strong>stimulasi tumbuh kembang</strong> melalui kegiatan bermain bermakna yang terintegrasi dengan nilai religius dan eksplorasi alam sekitar.
+          </p>
+          
+          <div class="space-y-3 mb-6">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center flex-shrink-0 text-teal-600">⏰</div>
+              <div>
+                <div class="text-xs text-slate-500">Jam Operasional</div>
+                <div class="font-medium text-slate-800">08.00 – 10.30 WIB (150 menit)</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center flex-shrink-0 text-teal-600">👶</div>
+              <div>
+                <div class="text-xs text-slate-500">Rentang Usia</div>
+                <div class="font-medium text-slate-800">2 - 6 tahun (berjenjang)</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center flex-shrink-0 text-teal-600">📅</div>
+              <div>
+                <div class="text-xs text-slate-500">Hari Layanan</div>
+                <div class="font-medium text-slate-800">Senin – Jumat</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center flex-shrink-0 text-teal-600">🎯</div>
+              <div>
+                <div class="text-xs text-slate-500">Fokus Utama</div>
+                <div class="font-medium text-slate-800">Stimulasi 6 aspek perkembangan melalui bermain bermakna</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-5 border border-teal-100">
+            <div class="text-xs font-semibold text-teal-700 uppercase mb-2">Highlight Kegiatan</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Circle Time</span>
+              <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Ngaji Iqra</span>
+              <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Bermain Bermakna</span>
+              <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Eksplorasi Alam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- TPA Card -->
+      <div class="scroll-reveal card-hover bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 relative">
+        <div class="absolute top-4 right-4 z-10 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg">
+          ⭐ UNGGULAN
+        </div>
+        <div class="relative h-72 overflow-hidden">
+          <img id="tpaImg" src="" alt="Taman Penitipan Anak" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-cyan-900/90 via-cyan-900/30 to-transparent"></div>
+          <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-semibold text-cyan-700 flex items-center gap-2">
+            <span class="w-2 h-2 bg-cyan-500 rounded-full animate-pulse"></span>
+            Full Day • 11.00 - 16.00
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <div class="text-xs uppercase tracking-wider text-cyan-200 mb-1">Taman Penitipan Anak</div>
+            <h3 class="text-3xl font-bold mb-1">TPA Baitul Ilmi</h3>
+            <div class="text-sm text-cyan-100">Usia campuran • 5-6 hari/minggu</div>
+          </div>
+        </div>
+        <div class="p-8">
+          <p class="text-slate-600 leading-relaxed mb-6">
+            Layanan <strong>pengasuhan dan pendidikan full day</strong> bagi anak yang orang tuanya bekerja hingga sore. Kombinasi sempurna antara <strong>stimulasi perkembangan, ibadah, istirahat, dan bermain</strong> dalam satu hari penuh.
+          </p>
+          
+          <div class="space-y-3 mb-6">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center flex-shrink-0 text-cyan-600">⏰</div>
+              <div>
+                <div class="text-xs text-slate-500">Jam Operasional</div>
+                <div class="font-medium text-slate-800">11.00 – 16.00 WIB (300 menit)</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center flex-shrink-0 text-cyan-600">👨‍👩‍👧</div>
+              <div>
+                <div class="text-xs text-slate-500">Target Keluarga</div>
+                <div class="font-medium text-slate-800">Orang tua bekerja hingga sore</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center flex-shrink-0 text-cyan-600">📅</div>
+              <div>
+                <div class="text-xs text-slate-500">Hari Layanan</div>
+                <div class="font-medium text-slate-800">Senin – Sabtu (fleksibel)</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center flex-shrink-0 text-cyan-600">🎯</div>
+              <div>
+                <div class="text-xs text-slate-500">Fokus Utama</div>
+                <div class="font-medium text-slate-800">Pengasuhan, ibadah, stimulasi & IEP anak berkebutuhan khusus</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl p-5 border border-cyan-100">
+            <div class="text-xs font-semibold text-cyan-700 uppercase mb-2">Highlight Kegiatan</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Makan Siang</span>
+              <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Salat Zuhur</span>
+              <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Istirahat Siang</span>
+              <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">IEP 1:1</span>
+              <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Mandi Sore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Info Box -->
+    <div class="scroll-reveal mt-10 bg-gradient-to-r from-teal-50 to-cyan-50 rounded-2xl p-6 border border-teal-100 flex items-start gap-4">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-xl flex-shrink-0">💡</div>
+      <div>
+        <div class="font-bold text-slate-800 mb-1">Satu Ekosistem, Dua Layanan</div>
+        <p class="text-sm text-slate-600">KB dan TPA di SPS Baitul Ilmi dirancang sebagai satu kesatuan ekosistem belajar yang berkesinambungan. Anak yang mengikuti KB dapat langsung berlanjut ke TPA, sehingga stimulasi perkembangan tetap optimal sepanjang hari — dari pagi hingga sore.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Jadwal Harian Section -->
+<section id="jadwal" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 scroll-reveal">
+      <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Rutinitas Harian</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Jadwal Kegiatan</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">Rangkaian kegiatan terstruktur yang dirancang untuk stimulasi perkembangan optimal anak di setiap fase layanan.</p>
+    </div>
+    
+    <!-- Tab Buttons -->
+    <div class="flex justify-center mb-10 scroll-reveal">
+      <div class="inline-flex bg-slate-100 rounded-2xl p-1.5 gap-1">
+        <button class="tab-btn active px-6 py-3 rounded-xl font-semibold text-sm transition-all" data-tab="kb">
+          🌅 Jadwal KB (08.00 - 10.30)
+        </button>
+        <button class="tab-btn px-6 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:text-slate-800 transition-all" data-tab="tpa">
+          🌇 Jadwal TPA (11.00 - 16.00)
+        </button>
+      </div>
+    </div>
+    
+    <!-- KB Schedule -->
+    <div id="tab-kb" class="tab-content active max-w-3xl mx-auto">
+      <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-3xl p-8 md:p-10 border border-teal-100">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-2xl shadow-lg">🌅</div>
+          <div>
+            <h3 class="text-2xl font-bold text-slate-800">Kelompok Bermain</h3>
+            <p class="text-sm text-slate-500">Senin – Jumat • 150 menit</p>
+          </div>
+        </div>
+        <div class="space-y-5">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">08.00 – 08.15</div>
+              <div>
+                <div class="font-semibold text-slate-800">Penyambutan & SOP Kedatangan</div>
+                <div class="text-sm text-slate-500">Salam, doa pagi, presensi</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">08.15 – 08.30</div>
+              <div>
+                <div class="font-semibold text-slate-800">Circle Time</div>
+                <div class="text-sm text-slate-500">Ikrar, hafalan doa/surat pendek, ngaji iqra</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">08.30 – 09.15</div>
+              <div>
+                <div class="font-semibold text-slate-800">Kegiatan Inti</div>
+                <div class="text-sm text-slate-500">Bermain bermakna berbasis tema/proyek alam</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">09.15 – 09.30</div>
+              <div>
+                <div class="font-semibold text-slate-800">Istirahat & Makan Bekal</div>
+                <div class="text-sm text-slate-500">Makan bekal bersama, pembiasaan adab</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">09.30 – 10.00</div>
+              <div>
+                <div class="font-semibold text-slate-800">Eksplorasi Luar Ruang</div>
+                <div class="text-sm text-slate-500">Kebun/halaman bambu, penguatan motorik</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">10.00 – 10.15</div>
+              <div>
+                <div class="font-semibold text-slate-800">Recalling & Refleksi</div>
+                <div class="text-sm text-slate-500">Refleksi kegiatan dan penguatan nilai</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-teal-600 whitespace-nowrap pt-1 w-28">10.15 – 10.30</div>
+              <div>
+                <div class="font-semibold text-slate-800">Doa Pulang & Penjemputan</div>
+                <div class="text-sm text-slate-500">Salam dan penjemputan oleh orang tua</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- TPA Schedule -->
+    <div id="tab-tpa" class="tab-content max-w-3xl mx-auto">
+      <div class="bg-gradient-to-br from-cyan-50 to-blue-50 rounded-3xl p-8 md:p-10 border border-cyan-100">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white text-2xl shadow-lg">🌇</div>
+          <div>
+            <h3 class="text-2xl font-bold text-slate-800">Taman Penitipan Anak</h3>
+            <p class="text-sm text-slate-500">Senin – Sabtu • 300 menit (fleksibel)</p>
+          </div>
+        </div>
+        <div class="space-y-5">
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">11.00 – 11.15</div>
+              <div>
+                <div class="font-semibold text-slate-800">Penyambutan & Transisi</div>
+                <div class="text-sm text-slate-500">Salam, presensi, transisi dari KB/rumah</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">11.15 – 11.45</div>
+              <div>
+                <div class="font-semibold text-slate-800">Makan Siang Bersama</div>
+                <div class="text-sm text-slate-500">Pembiasaan adab makan, doa sebelum & sesudah</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">11.45 – 12.15</div>
+              <div>
+                <div class="font-semibold text-slate-800">Salat Zuhur & Wudhu</div>
+                <div class="text-sm text-slate-500">Pembiasaan ibadah, didampingi penuh</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">12.15 – 13.00</div>
+              <div>
+                <div class="font-semibold text-slate-800">Istirahat Siang</div>
+                <div class="text-sm text-slate-500">Tidur siang terbimbing</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">13.00 – 14.00</div>
+              <div>
+                <div class="font-semibold text-slate-800">Kegiatan Inti Sore</div>
+                <div class="text-sm text-slate-500">Bermain bermakna tematik berbasis alam</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">14.00 – 14.30</div>
+              <div>
+                <div class="font-semibold text-slate-800">⚡ Kegiatan Individual / IEP</div>
+                <div class="text-sm text-slate-500">Pendampingan 1:1 untuk anak berkebutuhan khusus</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">14.30 – 15.00</div>
+              <div>
+                <div class="font-semibold text-slate-800">Mandi Sore & Snack</div>
+                <div class="text-sm text-slate-500">Kebersihan diri, snack sore bergizi</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">15.00 – 15.30</div>
+              <div>
+                <div class="font-semibold text-slate-800">Penguatan Nilai Religius</div>
+                <div class="text-sm text-slate-500">Murajaah doa, kisah teladan, murotal/lagu islami</div>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="border-color: #06b6d4; box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);"></div>
+            <div class="flex items-start gap-4">
+              <div class="text-xs font-bold text-cyan-600 whitespace-nowrap pt-1 w-28">15.30 – 16.00</div>
+              <div>
+                <div class="font-semibold text-slate-800">Recalling & Penjemputan</div>
+                <div class="text-sm text-slate-500">Refleksi harian, pelaporan singkat ke orang tua</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kurikulum Section -->
+<section id="kurikulum" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+      <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Kurikulum Satuan Pendidikan</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">6 Aspek Perkembangan Terpadu</h2>
+      <p class="text-slate-600 max-w-3xl mx-auto">Mengacu pada Permendikdasmen No. 12 Tahun 2025, keenam aspek perkembangan dicapai secara holistik dalam <strong>Fase Pondasi</strong> melalui bermain bermakna.</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="scroll-reveal card-hover bg-white rounded-2xl p-6 border border-slate-100">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🤲</div>
+        <h3 class="font-bold text-lg text-slate-800 mb-2">Nilai Agama & Akhlak Mulia</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Mengenal ajaran agama, praktik ibadah sederhana, dan menunjukkan akhlak mulia (kasih sayang, kejujuran, tanggung jawab).</p>
+      </div>
+      
+      <div class="scroll-reveal card-hover bg-white rounded-2xl p-6 border border-slate-100">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-400 to-rose-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🇮🇩</div>
+        <h3 class="font-bold text-lg text-slate-800 mb-2">Nilai Pancasila</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Mengenali identitas diri, kebiasaan di keluarga & satuan pendidikan, serta aturan sederhana sehari-hari.</p>
+      </div>
+      
+      <div class="scroll-reveal card-hover bg-white rounded-2xl p-6 border border-slate-100">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🏃</div>
+        <h3 class="font-bold text-lg text-slate-800 mb-2">Fisik Motorik</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Membiasakan hidup bersih & sehat, menjaga kebugaran fisik-mental, serta mengenal kesehatan lingkungan.</p>
+      </div>
+      
+      <div class="scroll-reveal card-hover bg-white rounded-2xl p-6 border border-slate-100">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🧠</div>
+        <h3 class="font-bold text-lg text-slate-800 mb-2">Kognitif</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Rasa ingin tahu, mengenali persamaan-perbedaan objek, menyelesaikan masalah sederhana, praliterasi & pranumerasi.</p>
+      </div>
+      
+      <div class="scroll-reveal card-hover bg-white rounded-2xl p-6 border border-slate-100">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">💬</div>
+        <h3 class="font-bold text-lg text-slate-800 mb-2">Bahasa</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Menyimak, berbicara, pramembaca, pramenulis — termasuk komunikasi verbal & visual-isyarat bagi anak tuna rungu/wicara.</p>
+      </div>
+      
+      <div class="scroll-reveal card-hover bg-white rounded-2xl p-6 border border-slate-100">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-sky-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🤝</div>
+        <h3 class="font-bold text-lg text-slate-800 mb-2">Sosial Emosional</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Sikap peduli, berbagi, bekerja sama, serta tanggung jawab dalam bermain dan pengembangan diri.</p>
+      </div>
+    </div>
+    
+    <!-- 7 KAIH -->
+    <div class="mt-20 scroll-reveal">
+      <div class="text-center mb-10">
+        <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Pembiasaan Karakter</div>
+        <h3 class="text-3xl md:text-4xl font-bold text-slate-800 mb-3">7 Kebiasaan Anak Indonesia Hebat</h3>
+        <p class="text-slate-600 max-w-2xl mx-auto">Diadaptasi dengan nuansa religius dan berbasis alam khas SPS Baitul Ilmi.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover">
+          <div class="text-3xl mb-2">🌅</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">1. Bangun Pagi & Beribadah</div>
+          <div class="text-xs text-slate-500">Doa bangun tidur, gerak pagi, ikrar harian</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover">
+          <div class="text-3xl mb-2">📖</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">2. Gemar Belajar</div>
+          <div class="text-xs text-slate-500">Eksplorasi tema alam & proyek berbasis kebun/bambu</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover">
+          <div class="text-3xl mb-2">👥</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">3. Bermasyarakat</div>
+          <div class="text-xs text-slate-500">Interaksi sosial inklusif antar anak</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover">
+          <div class="text-3xl mb-2">🤲</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">4. Berakhlak Mulia</div>
+          <div class="text-xs text-slate-500">Kasih sayang, berbagi, adab sesuai tuntunan agama</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover">
+          <div class="text-3xl mb-2">🥗</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">5. Sehat & Bergizi</div>
+          <div class="text-xs text-slate-500">Makan bergizi seimbang & kebersihan diri</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover">
+          <div class="text-3xl mb-2">🎨</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">6. Gemar Bermain</div>
+          <div class="text-xs text-slate-500">Proyek kreativitas seni dari bahan alam</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-hover md:col-span-2 lg:col-span-2">
+          <div class="text-3xl mb-2">🌙</div>
+          <div class="font-bold text-slate-800 text-sm mb-1">7. Istirahat Terjadwal</div>
+          <div class="text-xs text-slate-500">Pembiasaan tidur siang terjadwal pada layanan TPA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inklusif Section -->
+<section id="inklusif" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="scroll-reveal">
+        <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-4">
+          <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+          LAYANAN INKLUSIF
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-6 leading-tight">
+          Setiap Anak <span class="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Berhak Belajar</span>
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-5">
+          SPS Baitul Ilmi menerima <strong>seluruh anak tanpa membedakan kondisi</strong>, baik anak reguler maupun anak berkebutuhan khusus, dengan perhatian khusus diberikan kepada anak dengan <strong>hambatan tuna rungu dan tuna wicara</strong>.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          Melalui pendekatan <strong>Individualized Education Program (IEP)</strong> dan kolaborasi dengan <strong>Alif Centre Jombang</strong>, setiap anak mendapatkan stimulasi yang sesuai dengan potensi uniknya — melalui modalitas visual, taktil, dan gerakan.
+        </p>
+        
+        <div class="space-y-4">
+          <div class="flex items-start gap-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-5 border border-purple-100">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white flex-shrink-0">👁️</div>
+            <div>
+              <div class="font-bold text-slate-800 mb-1">Pendekatan Visual & Taktil</div>
+              <div class="text-sm text-slate-600">Kartu gambar, bahasa isyarat sederhana, gestur konsisten, dan modelling gerakan.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-5 border border-purple-100">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white flex-shrink-0">🤝</div>
+            <div>
+              <div class="font-bold text-slate-800 mb-1">Pendampingan 1:1</div>
+              <div class="text-sm text-slate-600">Kegiatan individual terjadwal setiap hari (14.00-14.30) dengan guru pendamping.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-5 border border-purple-100">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white flex-shrink-0">📋</div>
+            <div>
+              <div class="font-bold text-slate-800 mb-1">IEP Berkala</div>
+              <div class="text-sm text-slate-600">Evaluasi bulanan bersama guru, kepala sekolah, dan tim Alif Centre.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scroll-reveal">
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-br from-purple-200 to-pink-200 rounded-3xl blur-2xl opacity-50"></div>
+          <img id="inklusifImg" src="" alt="Layanan Inklusif" class="relative rounded-3xl shadow-xl w-full object-cover aspect-[4/5]">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Potensi Lokal & Kemitraan -->
+<section class="py-24 bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+      <div class="text-teal-300 font-semibold text-sm tracking-wider uppercase mb-3">Kekhasan Kami</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Potensi Lokal & Kemitraan Strategis</h2>
+      <p class="text-slate-300 max-w-2xl mx-auto">Kurikulum yang lahir dari kondisi nyata di lapangan, didukung kolaborasi dengan lembaga ahli dan lingkungan pesantren.</p>
+    </div>
+    
+    <!-- Potensi Lokal -->
+    <div class="mb-16">
+      <h3 class="text-2xl font-bold mb-8 text-center scroll-reveal">🌿 Sumber Belajar dari Alam Sekitar</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="scroll-reveal bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🎋</div>
+          <h4 class="font-bold text-lg mb-2">Rumpun Bambu</h4>
+          <p class="text-sm text-slate-300">Sumber belajar sains awal, proyek kerajinan sederhana, eksplorasi tekstur dan bentuk alam.</p>
+        </div>
+        <div class="scroll-reveal bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🌾</div>
+          <h4 class="font-bold text-lg mb-2">Kebun & Persawahan</h4>
+          <p class="text-sm text-slate-300">Pengamatan siklus tanaman, literasi sains, kegiatan berkebun sederhana.</p>
+        </div>
+        <div class="scroll-reveal bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🕌</div>
+          <h4 class="font-bold text-lg mb-2">TPQ & Pondok Pesantren</h4>
+          <p class="text-sm text-slate-300">Penguatan nilai religius, pembiasaan ibadah, kunjungan edukatif.</p>
+        </div>
+        <div class="scroll-reveal bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🤝</div>
+          <h4 class="font-bold text-lg mb-2">Budaya Gotong Royong</h4>
+          <p class="text-sm text-slate-300">Penguatan karakter kerja sama dan kepedulian sosial anak.</p>
+        </div>
+        <div class="scroll-reveal bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🌱</div>
+          <h4 class="font-bold text-lg mb-2">Usaha Tani Masyarakat</h4>
+          <p class="text-sm text-slate-300">Pengenalan profesi, permainan peran (bermain pasar/bertani).</p>
+        </div>
+        <div class="scroll-reveal bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 transition">
+          <div class="text-4xl mb-3">🏡</div>
+          <h4 class="font-bold text-lg mb-2">Lingkungan Pedesaan</h4>
+          <p class="text-sm text-slate-300">75 m dari jalan kabupaten, aman dari kebisingan, kondusif untuk eksplorasi.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Kemitraan -->
+    <div>
+      <h3 class="text-2xl font-bold mb-8 text-center scroll-reveal">🤝 Kemitraan Strategis</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="scroll-reveal bg-gradient-to-br from-teal-500/20 to-cyan-500/20 backdrop-blur-sm rounded-3xl p-8 border border-teal-400/30">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🎓</div>
+          <h4 class="text-xl font-bold mb-3">Alif Centre Jombang</h4>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">Mitra utama dalam observasi dan asesmen anak berkebutuhan khusus. Ketua yayasan berasal dari Alif Centre, sehingga kolaborasi berjalan erat dan berkelanjutan.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-white/10 text-teal-200 px-3 py-1 rounded-full text-xs">Asesmen ABK</span>
+            <span class="bg-white/10 text-teal-200 px-3 py-1 rounded-full text-xs">Penyusunan IEP</span>
+            <span class="bg-white/10 text-teal-200 px-3 py-1 rounded-full text-xs">Pelatihan Guru</span>
+            <span class="bg-white/10 text-teal-200 px-3 py-1 rounded-full text-xs">Konsultasi Berkala</span>
+          </div>
+        </div>
+        
+        <div class="scroll-reveal bg-gradient-to-br from-emerald-500/20 to-teal-500/20 backdrop-blur-sm rounded-3xl p-8 border border-emerald-400/30">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white text-2xl mb-4 shadow-lg">🕌</div>
+          <h4 class="text-xl font-bold mb-3">TPQ & Pondok Pesantren</h4>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">Sinergi program penguatan nilai keagamaan serta kegiatan proyek sosial berbasis kepedulian, termasuk bersama anak-anak yatim.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-white/10 text-emerald-200 px-3 py-1 rounded-full text-xs">Kunjungan Edukatif</span>
+            <span class="bg-white/10 text-emerald-200 px-3 py-1 rounded-full text-xs">Penguatan Agama</span>
+            <span class="bg-white/10 text-emerald-200 px-3 py-1 rounded-full text-xs">Proyek Sosial</span>
+            <span class="bg-white/10 text-emerald-200 px-3 py-1 rounded-full text-xs">Berbagi dengan Yatim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pendidik Section -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+      <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Sumber Daya Manusia</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Kombinasi Guru Lokal & Expert</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">Dua profil pendidik yang saling melengkapi — membumi secara sosial, namun tetap profesional dalam standar pembelajaran.</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <div class="scroll-reveal bg-gradient-to-br from-teal-50 to-cyan-50 rounded-3xl p-8 border border-teal-100">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-3xl mb-5 shadow-lg">🏡</div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-3">Guru Lokal</h3>
+        <p class="text-slate-600 leading-relaxed mb-4">Memiliki <strong>kedekatan kultural</strong> dan kepercayaan tinggi dari warga sekitar. Mampu menjembatani komunikasi antara lembaga dengan orang tua dan masyarakat setempat secara efektif.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Kedekatan Kultural</span>
+          <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Dipercaya Warga</span>
+          <span class="bg-white text-teal-700 px-3 py-1 rounded-full text-xs font-medium">Komunikasi Efektif</span>
+        </div>
+      </div>
+      
+      <div class="scroll-reveal bg-gradient-to-br from-cyan-50 to-blue-50 rounded-3xl p-8 border border-cyan-100">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white text-3xl mb-5 shadow-lg">🎓</div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-3">Guru Expert</h3>
+        <p class="text-slate-600 leading-relaxed mb-4">Pendidik lulusan <strong>S1 dan SMA</strong> yang berpengalaman mengelola lembaga PAUD bonafit di Surabaya. Membawa standar pengelolaan pembelajaran yang profesional dan terstruktur.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Lulusan S1/SMA</span>
+          <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Berpengalaman</span>
+          <span class="bg-white text-cyan-700 px-3 py-1 rounded-full text-xs font-medium">Standar Profesional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontak Section -->
+<section id="kontak" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-reveal">
+      <div class="text-teal-600 font-semibold text-sm tracking-wider uppercase mb-3">Hubungi Kami</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Mari Terhubung</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">Kami terbuka untuk pertanyaan, pendaftaran, dan kerjasama. Silakan hubungi kami melalui informasi di bawah ini.</p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="scroll-reveal bg-white rounded-2xl p-7 border border-slate-100 shadow-sm card-hover">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-xl mb-4 shadow-lg">📍</div>
+        <h3 class="font-bold text-slate-800 mb-2">Alamat</h3>
+        <p class="text-slate-600 text-sm leading-relaxed">
+          Dusun Caruk, Desa Jabon,<br>
+          Kec. Jombang, Kab. Jombang,<br>
+          Prov. Jawa Timur
+        </p>
+      </div>
+      
+      <div class="scroll-reveal bg-white rounded-2xl p-7 border border-slate-100 shadow-sm card-hover">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-xl mb-4 shadow-lg">📞</div>
+        <h3 class="font-bold text-slate-800 mb-2">Kontak</h3>
+        <ul class="text-slate-600 text-sm space-y-2">
+          <li><strong>Telepon/WA:</strong><br>0821-3635-567</li>
+          <li><strong>NPSN:</strong> 70053669</li>
+        </ul>
+      </div>
+      
+      <div class="scroll-reveal bg-white rounded-2xl p-7 border border-slate-100 shadow-sm card-hover">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-white text-xl mb-4 shadow-lg">🏫</div>
+        <h3 class="font-bold text-slate-800 mb-2">Identitas Lembaga</h3>
+        <ul class="text-slate-600 text-sm space-y-1">
+          <li><span class="text-xs text-slate-500">Yayasan:</span> <strong>Baitul Ilmi Jombang</strong></li>
+          <li><span class="text-xs text-slate-500">NPY:</span> <strong>AY8769</strong></li>
+          <li><span class="text-xs text-slate-500">Pimpinan:</span> <strong>Erfan Prastyo Nugroho</strong></li>
+          <li><span class="text-xs text-slate-500">Pembina:</span> <strong>Kemendikdasmen</strong></li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- CTA -->
+    <div class="scroll-reveal bg-gradient-to-br from-teal-600 via-cyan-600 to-blue-600 rounded-3xl p-10 md:p-14 text-center text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 30px 30px;"></div>
+      <div class="relative">
+        <div class="font-arabic text-3xl mb-3">بَارَكَ اللهُ فِيْكُمْ</div>
+        <h3 class="text-3xl md:text-4xl font-bold mb-4">Pendaftaran Tahun Pelajaran 2026/2027</h3>
+        <p class="text-teal-50 max-w-xl mx-auto mb-8">Bergabunglah bersama kami dalam membangun generasi emas yang beriman, mandiri, dan berakhlak mulia. Layanan KB dan TPA telah dibuka.</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a href="tel:08213635567" class="bg-white text-teal-700 px-8 py-3 rounded-full font-semibold hover:bg-teal-50 transition-all shadow-xl inline-flex items-center gap-2">
+            📞 Hubungi: 0821-3635-567
+          </a>
+          <a href="#layanan" class="border-2 border-white/40 text-white px-8 py-3 rounded-full font-semibold hover:bg-white/10 transition-all">
+            Lihat Layanan
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-12">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-xl gradient-bg flex items-center justify-center text-white font-bold text-lg">بي</div>
+          <div>
+            <div class="font-bold text-white">SPS Baitul Ilmi</div>
+            <div class="text-xs text-slate-500">NPSN 70053669 • Jombang</div>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed max-w-md mb-4">
+          Satuan PAUD Sejenis yang menyelenggarakan layanan Kelompok Bermain (KB) dan Taman Penitipan Anak (TPA) dengan pendekatan inklusif, religius, dan berbasis alam.
+        </p>
+        <div class="font-arabic text-xl text-teal-300">بَيْتُ الْعِلْمِ</div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Navigasi</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#beranda" class="hover:text-teal-400 transition">Beranda</a></li>
+          <li><a href="#tentang" class="hover:text-teal-400 transition">Tentang</a></li>
+          <li><a href="#layanan" class="hover:text-teal-400 transition">Layanan (KB & TPA)</a></li>
+          <li><a href="#kurikulum" class="hover:text-teal-400 transition">Kurikulum</a></li>
+          <li><a href="#jadwal" class="hover:text-teal-400 transition">Jadwal</a></li>
+          <li><a href="#inklusif" class="hover:text-teal-400 transition">Inklusif</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-4">Layanan</h4>
+        <ul class="space-y-2 text-sm">
+          <li>🌅 Kelompok Bermain (KB)</li>
+          <li>🌇 Taman Penitipan Anak (TPA)</li>
+          <li>🤝 Layanan Inklusif ABK</li>
+          <li class="pt-2 text-xs text-slate-500">Naungan: Yayasan Baitul Ilmi Jombang</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+      <div>© 2026 SPS Baitul Ilmi Jombang. Hak Cipta Dilindungi.</div>
+      <div class="text-slate-500">Dibangun dengan ❤️ untuk pendidikan Islam yang inklusif</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+  
+  // Tab switching for schedule
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+  
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+  
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('shadow-md');
+    } else {
+      navbar.classList.remove('shadow-md');
+    }
+  });
+</script>
+
+</body>
+</html>
+
